@@ -1,0 +1,11 @@
+# Words that start like prefix + word but are not, per IJP or etymology.
+# obrana = o + brana (IJP: obra-na), not ob + rana.
+obrana
+obrany
+obraně
+obranu
+obranou
+obran
+obranný
+obranná
+obranné

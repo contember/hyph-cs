@@ -1,0 +1,11 @@
+hyph-cs: open Czech hyphenation patterns
+
+The word forms, the labels derived from them and the generated patterns contain data from:
+
+  Český národní korpus: Srovnávací frekvenční seznamy.
+  Ústav Českého národního korpusu FF UK, Praha 2016. Dostupné z WWW: http://www.korpus.cz
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+The word list was lowercased, filtered to Czech letters, merged by form and labelled with
+hyphenation points; the patterns are generated from those labels.
