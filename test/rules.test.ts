@@ -105,8 +105,27 @@ describe("review round 2 of the TypeScript port", () => {
     ["obalena", "oba-le-na"],
   ]);
   // Known gaps, handbook 2.1f: prefixes no longer felt may split either way, and each of
-  // these misses one of the two splits (we give prob-lém, dip-lom, nad-še-ný).
+  // these misses one of the two splits (we give prob-lém, dip-lom, nad-še-ný). Rules review
+  // round 1 (hyph-cs#2) chose not to add them as exceptions.
   test.todo("pro-b-lém");
   test.todo("di-p-lom");
   test.todo("na-d-še-ný");
+});
+
+describe("rules review round 1, hyph-cs#2", () => {
+  cases([
+    // 0: two vowels side by side are not split, a prefix boundary still is
+    ["situace", "si-tua-ce"],
+    ["milionů", "mi-lio-nů"],
+    ["sociální", "so-ciál-ní"],
+    ["teorie", "teo-rie"],
+    ["materiálu", "ma-te-riá-lu"],
+    ["naopak", "na-opak"],
+    // 1: after a syllabic prefix, before ch and j
+    ["nechtěl", "ne-chtěl"],
+    ["nejsou", "ne-jsou"],
+    // 2: consonant + l follows the handbook, only before l
+    ["řekla", "řek-la"],
+    ["mohla", "moh-la"],
+  ]);
 });

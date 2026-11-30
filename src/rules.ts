@@ -74,6 +74,9 @@ function segmentSplits(seg: string): number[] {
   const pos = new Set<number>();
   for (let i = 0; i + 1 < nuc.length; i++) {
     const [a, b] = [nuc[i], nuc[i + 1]];
+    // Two vowels side by side are not split (review round 1, hyph-cs#2): si-tua-ce, teo-rie,
+    // mi-lio-nů. A prefix boundary between them still splits, in plainSplits: na-opak.
+    if (b === a + 1) continue;
     for (const k of clusterSplits(units.slice(a + 1, b))) {
       pos.add(units.slice(0, a + 1 + k).join("").length);
     }
