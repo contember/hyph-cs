@@ -12,6 +12,12 @@
     "train": "bun train/train.ts",
     "eval": "bun eval/evaluate.ts",
     "review": "bun eval/review.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
     "build": "bun data/fetch.ts && bun data/prep.ts && bun labeller/label.ts && bun train/train.ts && bun eval/evaluate.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
   }
 }

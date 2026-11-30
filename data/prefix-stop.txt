@@ -20,5 +20,5 @@ zejména
 # obočí = o + bočí, not ob + očí.
 obočí
 obočím
-obočím
+obočími
 obočích

@@ -1,0 +1,17 @@
+# Word starts whose first letter is a one-letter syllabic prefix (o-, u-, ú-). IJP: such a
+# prefix is not split off, and nothing splits inside the consonants after it: úspěch,
+# uspět, obra-na. A word matches when it starts with one of these lines.
+# Handbook examples first, then frequent words of the same kind.
+úspěch
+úspěš
+uspě
+obran
+oprav
+ovšem
+oboč
+ochran
+ochrán
+ochot
+obvykl
+obvyk
+uprost

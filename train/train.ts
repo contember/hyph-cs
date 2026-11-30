@@ -103,5 +103,15 @@ const lines = [...pats.keys()].sort(byCodePoint).map((s) => {
   for (let k = 0; k < s.length; k++) txt += (v[k] ? String(v[k]) : "") + s[k];
   return txt + (v[s.length] ? String(v[s.length]) : "");
 });
-writeFileSync(OUT, lines.join("\n") + "\n");
+// The file must carry its attribution wherever it is copied (CC BY 4.0). `%` lines are
+// comments for TeX and for every loader here.
+const HEADER = [
+  "% hyph-cs: Czech hyphenation patterns, https://github.com/contember/hyph-cs",
+  "% Generated from word forms of the Czech National Corpus, labelled by the rules of the",
+  "% ÚJČ Internet Language Reference Book. Licence: CC BY 4.0,",
+  "% https://creativecommons.org/licenses/by/4.0/",
+  "% Contains data from: Český národní korpus: Srovnávací frekvenční seznamy.",
+  "% Ústav Českého národního korpusu FF UK, Praha 2016. http://www.korpus.cz",
+];
+writeFileSync(OUT, HEADER.join("\n") + "\n" + lines.join("\n") + "\n");
 console.log("wrote", lines.length, "patterns");

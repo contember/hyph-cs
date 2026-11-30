@@ -10,10 +10,13 @@ the open review issue. Do not rely on `dist/` until a release is tagged.
 
 ## Build
 
-Needs [bun](https://bun.sh). No other dependencies.
+Needs [bun](https://bun.sh) and `unzip` (for the ČNK archive).
 
 ```sh
+bun install        # TypeScript and bun types, for the typecheck only
 bun run build      # fetch → prep → label → train → eval, about half a minute after the download
+bun test           # the rules against the handbook's own examples
+bun run typecheck
 ```
 
 | step | script | output |
@@ -25,12 +28,16 @@ bun run build      # fetch → prep → label → train → eval, about half a m
 | eval | `eval/evaluate.ts` | held-out scores and comparison with Sojka's MIT set |
 | review | `eval/review.ts` | `build/review.md`: differences from Sojka grouped by rule |
 
-The rules live in `labeller/label.ts`, `data/prefixes.txt` and `data/prefix-stop.txt`.
+The rules live in `src/rules.ts` and in three curated lists: `data/prefixes.txt`,
+`data/prefix-stop.txt` and `data/one-letter-prefix.txt`. `test/rules.test.ts` holds the handbook's examples.
 
 ## Licences
 
 - **Code** (`*.ts`): MIT OR Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
 - **Word data, labels and generated patterns:** CC BY 4.0, because they derive from the ČNK frequency lists.
   The licence is in `LICENSE-DATA`; the attribution is in `NOTICE`.
-- `fetch.ts` also downloads two comparison sets, used only in `eval/` and never as label sources:
-  Sojka's MIT patterns and tex-hyphen's GPL `hyph-cs.tex`.
+- `fetch.ts` also downloads three comparison inputs. They are used only in `eval/`, never as label sources,
+  and are not redistributed: Sojka's MIT patterns, tex-hyphen's GPL `hyph-cs.tex`, and the `cs_50k`
+  frequency list from hermitdave/FrequencyWords (OpenSubtitles 2018, content CC BY-SA 4.0).
+- `dist/hyph-cs.pat.txt` carries its source and licence in a `%` header, so a copy of the file alone keeps
+  the attribution.
