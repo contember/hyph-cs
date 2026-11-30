@@ -5,32 +5,39 @@ Liang (TeX-style) hyphenation patterns for Czech:
 - labelled by the rules of the ÚJČ [Internet Language Reference Book](https://prirucka.ujc.cas.cz/?id=135), prefix boundaries included;
 - usable in TeX, LibreOffice, browsers, the Rust `hyphenation` crate and the otisk PDF engine.
 
-**Status: draft v0, not reviewed.** The labels have not yet been checked by a Czech typesetter.
+**Status: draft, under review.** The splits are being checked against the handbook word by word class; see
+the open review issue. Do not rely on `dist/` until a release is tagged.
 
-## Layout
+## Build
 
-| path | what |
-|---|---|
-| `data/SOURCES.md` | where the word forms come from, licence and checksum |
-| `data/prep.py` | ČNK list → `data/forms.tsv` (lowercase forms, frequency, train/test split) |
-| `data/prefixes.txt`, `data/prefix-stop.txt` | prefixes split off per IJP, and words that only look prefixed |
-| `labeller/label.py` | the IJP rule hyphenator → `build/labels.tsv` |
-| `train/train.py` | patgen-style Liang pattern generator → `dist/hyph-cs.pat.txt` |
-| `eval/evaluate.py` | held-out scores and forbidden-split rates, against Sojka's MIT set |
+Needs [bun](https://bun.sh) and `unzip` (for the ČNK archive).
 
-Rebuild: `prep.py`, then `label.py`, then `train.py`, then `evaluate.py`. They are plain Python 3, take no
-arguments and run in under two minutes.
+```sh
+bun install        # TypeScript and bun types, for the typecheck only
+bun run build      # fetch → prep → label → train → eval, about half a minute after the download
+bun test           # the rules against the handbook's own examples
+bun run typecheck
+```
 
-`data/forms.tsv` is committed, so labelling and training work from a clone. Two steps need files that are
-not in this repository:
-- **`prep.py`** reads the ČNK archive from `../../cnk/` (see `data/SOURCES.md` for the URL and checksum).
-- **`evaluate.py`** compares against files from the parent folder: Sojka's MIT `csskhyphen.pat`
-  (github.com/ondrejsojka/cshyphen), tex-hyphen's `hyph-cs.tex` as a reference, and a frequency list.
+| step | script | output |
+|---|---|---|
+| fetch | `data/fetch.ts` | pinned inputs in `build/reference/`, each checked by sha256 |
+| prep | `data/prep.ts` | `data/forms.tsv`: lowercase forms, frequency, train/test split |
+| label | `labeller/label.ts` | `build/labels.tsv`: every form hyphenated by the IJP rules |
+| train | `train/train.ts` | `dist/hyph-cs.pat.txt`: patgen-style Liang generator |
+| eval | `eval/evaluate.ts` | held-out scores and comparison with Sojka's MIT set |
+| review | `eval/review.ts` | `build/review.md`: differences from Sojka grouped by rule |
 
-Making these downloads part of the scripts is on the list.
+The rules live in `src/rules.ts` and in three curated lists: `data/prefixes.txt`,
+`data/prefix-stop.txt` and `data/one-letter-prefix.txt`. `test/rules.test.ts` holds the handbook's examples.
 
 ## Licences
 
-- **Code** (`*.py`): MIT OR Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
+- **Code** (`*.ts`): MIT OR Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
 - **Word data, labels and generated patterns:** CC BY 4.0, because they derive from the ČNK frequency lists.
   The licence is in `LICENSE-DATA`; the attribution is in `NOTICE`.
+- `fetch.ts` also downloads three comparison inputs. They are used only in `eval/`, never as label sources,
+  and are not redistributed: Sojka's MIT patterns, tex-hyphen's GPL `hyph-cs.tex`, and the `cs_50k`
+  frequency list from hermitdave/FrequencyWords (OpenSubtitles 2018, content CC BY-SA 4.0).
+- `dist/hyph-cs.pat.txt` carries its source and licence in a `%` header, so a copy of the file alone keeps
+  the attribution.

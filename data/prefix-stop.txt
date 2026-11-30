@@ -9,3 +9,16 @@ obran
 obranný
 obranná
 obranné
+# zadní = zad + ní, not za + dní.
+zadní
+zadních
+zadním
+zadními
+zadnímu
+# zejména splits zej-mé-na (IJP two-consonant rule), not ze + jména.
+zejména
+# obočí = o + bočí, not ob + očí.
+obočí
+obočím
+obočími
+obočích

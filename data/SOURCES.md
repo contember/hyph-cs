@@ -23,4 +23,10 @@
 | LibreOffice cs_CZ Hunspell and hyphenation | GPL | copyleft |
 | tex-hyphen hyph-cs.tex (Ševeček) | GPL-2.0+ | copyleft; used only as an evaluation reference, never as a label source |
 
-Sojka's MIT `csskhyphen.pat` is used only in `eval/` as a comparison baseline.
+## Evaluation-only inputs (downloaded by `fetch.ts`, never redistributed, never label sources)
+
+| file | source, pinned | licence |
+|---|---|---|
+| `csskhyphen.pat` | ondrejsojka/cshyphen @ b61ec9a7 | MIT |
+| `hyph-cs.tex` | hyphenation/tex-hyphen @ 5684c0f5 | GPL-2.0+ |
+| `cs_50k.txt` | hermitdave/FrequencyWords @ 525f9b56, OpenSubtitles 2018 | CC BY-SA 4.0 (content) |

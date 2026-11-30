@@ -1,21 +1,34 @@
-# Multi-letter syllabic prefixes. IJP: after such a prefix the word breaks at the
-# prefix boundary (pod-raz, not po-draz). Applied only when the remainder is itself
-# a word form in the list and starts with a consonant. One-letter prefixes are not
-# split off (IJP: úspěch, obrana), so none are listed.
+# Multi-letter syllabic prefixes. IJP: after such a prefix the word splits at the
+# prefix boundary (pod-raz, not po-draz). Applied when the remainder is a word form
+# or a known stem; it may start with a vowel (po-užití, ne-ustále). One-letter
+# prefixes are not split off (IJP: úspěch, obrana), so none are listed.
 bez
+beze
 do
 na
 nad
+nade
 ne
 nej
+ni
+ně
+ná
 ob
 od
+ode
 po
 pod
+pode
 pro
+prů
 pře
 před
 při
+pří
 roz
+roze
 vy
+vý
 za
+zá
+ze
