@@ -108,19 +108,28 @@ export type Context = {
   freq: Map<string, number>;
   stems: Map<string, number>;
   prefixes: string[];
+  /** Exact words that only look prefixed. */
   stop: Set<string>;
+  /** Word starts (lines ending in `*` in prefix-stop.txt) that only look prefixed: rozum*. */
+  stopStarts: string[];
   oneLetter: string[];
 };
+
+function isStopped(rest: string, ctx: Context): boolean {
+  return ctx.stop.has(rest) || ctx.stopStarts.some((s) => rest.startsWith(s));
+}
 
 /** Context from the word list: frequencies, stems, and the curated lists in data/. */
 export function makeContext(freq: Map<string, number>): Context {
   const stems = new Map<string, number>();
   for (const w of freq.keys()) stems.set(w.slice(0, 4), (stems.get(w.slice(0, 4)) ?? 0) + 1);
+  const stopLines = loadList(join(DATA, "prefix-stop.txt"));
   return {
     freq,
     stems,
     prefixes: loadList(join(DATA, "prefixes.txt")).sort((a, b) => b.length - a.length),
-    stop: new Set(loadList(join(DATA, "prefix-stop.txt"))),
+    stop: new Set(stopLines.filter((l) => !l.endsWith("*"))),
+    stopStarts: stopLines.filter((l) => l.endsWith("*")).map((l) => l.slice(0, -1)),
     oneLetter: loadList(join(DATA, "one-letter-prefix.txt")),
   };
 }
@@ -128,7 +137,7 @@ export function makeContext(freq: Map<string, number>): Context {
 /** Remainders rarer than this are not trusted as words (subtitle and OCR noise: šší). */
 const MIN_REMAINDER_FREQ = 100;
 /** A remainder that starts with a vowel must be a word this frequent, at least four letters:
- * po-užití, ne-ustále, but not pod-obná, nad-ace, ob-avu. */
+ * po-užití, but not pod-obná, nad-ace, ob-avu. */
 const MIN_VOWEL_REMAINDER_FREQ = 1000;
 
 /** How well `r` stands as the part after a prefix: its frequency as a word form, or 1 for a
@@ -148,7 +157,7 @@ function splitPrefixes(word: string, ctx: Context): string[] {
   let peeled = true;
   while (peeled) {
     peeled = false;
-    if (!ctx.stop.has(rest)) {
+    if (!isStopped(rest, ctx)) {
       const options = ctx.prefixes
         .map((p) => ({ p, score: rest.startsWith(p) ? remainderScore(rest.slice(p.length), ctx) : 0 }))
         .filter((o) => o.score > 0);

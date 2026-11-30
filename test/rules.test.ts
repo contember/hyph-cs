@@ -92,3 +92,21 @@ describe("review round 1 of the TypeScript port", () => {
     ["ostrov", "ostrov"],
   ]);
 });
+
+describe("review round 2 of the TypeScript port", () => {
+  cases([
+    // rozum: a prefix no longer felt (IJP 2.1f), one reading for the whole family
+    ["rozum", "ro-zum"],
+    ["rozumí", "ro-zu-mí"],
+    ["rozumět", "ro-zu-mět"],
+    ["rozumím", "ro-zu-mím"],
+    ["rozuměl", "ro-zu-měl"],
+    // obal = o + bal, not ob + alena
+    ["obalena", "oba-le-na"],
+  ]);
+  // Known gaps, handbook 2.1f: prefixes no longer felt may split either way, and each of
+  // these misses one of the two splits (we give prob-lém, dip-lom, nad-še-ný).
+  test.todo("pro-b-lém");
+  test.todo("di-p-lom");
+  test.todo("na-d-še-ný");
+});

@@ -1336,8 +1336,6 @@ d1p2
 1d2ph
 d3p3j
 dp3lý
-dporo4z3
-dporozu4
 dprog4
 dpros4
 dpí1
@@ -1528,7 +1526,6 @@ edop4s
 edos4
 edo3z4n
 ed3p
-edporo4
 edpos4
 eds2
 edu3p
@@ -1801,9 +1798,10 @@ eu4hl
 eu4kl
 e2um
 e3u4mírá
+e3u4mějí
 e3u4mělé
 e3u4měn
-eu4mět
+e3u4mět
 eu1r
 eus3c
 eusch3
@@ -4052,7 +4050,6 @@ o1a
 oads3
 oa4kl
 oa4tl
-oba4lena
 obeh3
 obes3
 o3b4la.
@@ -6452,11 +6449,8 @@ um3lá
 3u4možní
 3u4možňu
 um3ra
-3umím.
 3u4mírá.
-3u4mějí
 3u4měle
-3umět
 3u4mřel.
 3u4mří
 undt3
@@ -7538,12 +7532,6 @@ z1tř
 1zu1
 4zud
 zu2g
-4zu4mím.
-4zumějí
-4z3u4měl.
-4z3u4měla
-zu4mění.
-4zu4mět
 zurs4
 zu2v1
 zu4zl

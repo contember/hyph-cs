@@ -1,4 +1,8 @@
 # Words that start like prefix + word but are not, per IJP or etymology.
+# A line ending in * stops every word that starts with it.
+# rozum: a prefix today's speakers no longer feel (IJP 2.1f; Sojka and Sojka 2021
+# cite roz-um, 1956, against today's ro-zum), so the whole family is ro-zu-mět.
+rozum*
 # obrana = o + brana (IJP: obra-na), not ob + rana.
 obrana
 obrany

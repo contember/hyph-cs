@@ -1,6 +1,7 @@
 # Multi-letter syllabic prefixes. IJP: after such a prefix the word splits at the
 # prefix boundary (pod-raz, not po-draz). Applied when the remainder is a word form
-# or a known stem; it may start with a vowel (po-užití, ne-ustále). One-letter
+# or a known stem; it may start with a vowel when that is a frequent word of four
+# or more letters (po-užití). One-letter
 # prefixes are not split off (IJP: úspěch, obrana), so none are listed.
 bez
 beze
