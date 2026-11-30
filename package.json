@@ -1,0 +1,17 @@
+{
+  "name": "hyph-cs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open Czech hyphenation patterns: ČNK word forms, ÚJČ rules, Liang patterns",
+  "license": "(MIT OR Apache-2.0) AND CC-BY-4.0",
+  "type": "module",
+  "scripts": {
+    "fetch": "bun data/fetch.ts",
+    "prep": "bun data/prep.ts",
+    "label": "bun labeller/label.ts",
+    "train": "bun train/train.ts",
+    "eval": "bun eval/evaluate.ts",
+    "review": "bun eval/review.ts",
+    "build": "bun data/fetch.ts && bun data/prep.ts && bun labeller/label.ts && bun train/train.ts && bun eval/evaluate.ts"
+  }
+}
